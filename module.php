@@ -10,6 +10,7 @@ namespace HtmlBlockAdvanced;
 
 use Fisharebest\Webtrees\Registry;
 
+require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/HtmlAdvancedModule.php';
 
 return Registry::container()->get(HtmlAdvancedModule::class);

@@ -27,6 +27,12 @@ msgstr "Kompakte Beispielvorlage"
 msgid "Compact Vanilla"
 msgstr "Kompakte Grundvorlage"
 
+msgid "Family history introduction (Liquid example)"
+msgstr "Einführung zum Familienbericht (Liquid-Beispiel)"
+
+msgid "Living people with birth dates (Liquid example)"
+msgstr "Lebende Personen mit Geburtsdatum (Liquid-Beispiel)"
+
 msgid "HTML Advanced extends the webtrees HTML block with collapsible sections and additional styles. It can be used as a standard HTML block, while more advanced content benefits from basic HTML and CSS knowledge."
 msgstr "HTML Advanced erweitert den HTML-Block von webtrees um aufklappbare Abschnitte und zusätzliche Stile. Er kann als normaler HTML-Block verwendet werden; für weitergehende Inhalte sind grundlegende HTML- und CSS-Kenntnisse hilfreich."
 
@@ -71,3 +77,24 @@ msgstr "ja"
 
 msgid "Show this block for which languages"
 msgstr "Diesen Block für welche Sprachen anzeigen"
+
+msgid "Liquid is enabled for this block, but the template cannot be rendered: %s"
+msgstr "Liquid ist für diesen Block aktiviert, aber die Vorlage kann nicht gerendert werden: %s"
+
+msgid "The Liquid template is too large."
+msgstr "Die Liquid-Vorlage ist zu groß."
+
+msgid "Liquid filters are not available yet."
+msgstr "Liquid-Filter sind noch nicht verfügbar."
+
+msgid "This Liquid value is not available."
+msgstr "Dieser Liquid-Wert ist nicht verfügbar."
+
+msgid "The Liquid tag “%s” is not available."
+msgstr "Das Liquid-Tag „%s“ ist nicht verfügbar."
+
+msgid "Liquid template language"
+msgstr "Liquid-Vorlagensprache"
+
+msgid "Enable Liquid for this block. Liquid values are escaped automatically. The current safe preview supports wt.language, wt.total_individuals, wt.total_families, and if/unless conditions. Liquid blocks use a plain source editor to preserve their syntax."
+msgstr "Liquid für diesen Block aktivieren. Liquid-Werte werden automatisch maskiert. Die aktuelle sichere Vorschau unterstützt wt.language, wt.total_individuals, wt.total_families sowie if-/unless-Bedingungen. Liquid-Blöcke verwenden einen reinen Quelltext-Editor, damit ihre Syntax erhalten bleibt."

@@ -1,0 +1,20 @@
+<div class="compact">
+    <h2>Lebende Personen mit Geburtsdatum</h2>
+    <p>Diese Liste zeigt höchstens 50 sichtbare Personen mit bekanntem Geburtsdatum.</p>
+    <table class="table table-sm table-striped">
+        <thead>
+            <tr>
+                <th>Person</th>
+                <th>Geburtsdatum</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in wt.living_people %}
+                <tr>
+                    <td><a href="{{ person.url }}">{{ person.name }}</a></td>
+                    <td>{{ person.birth_date }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

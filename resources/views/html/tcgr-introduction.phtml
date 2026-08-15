@@ -1,0 +1,65 @@
+<div class="card card-body compact-header mb-4">
+    <h2>Hinweise zu diesem Familienbericht</h2>
+    <p>Diese Vorlage überträgt ausgewählte Erläuterungen eines TCGR-Berichts in aufklappbare Abschnitte. Sie zeigt zugleich einfache Liquid-Bedingungen und webtrees-Statistiken.</p>
+</div>
+
+<div class="closer compact__section"><a class="compact__section__title" href="#section-0">Alle Abschnitte schließen</a>
+    <div class="compact__section__content" id="section-0">&nbsp;</div>
+</div>
+
+<div class="compact__section">
+    <a class="compact__section__title" href="#section-partnership">Ehe und Partnerschaft</a>
+    <div class="compact__section__content moving" id="section-partnership">
+        <p>Bei Beziehungen wird zwischen Ehe und Partnerschaft unterschieden. Auch gleichgeschlechtliche Paare sind möglich. Wo keine ausdrückliche Angabe zur Heirat vorliegt, wird in diesem Bericht von einer Partnerschaft ausgegangen.</p>
+        {% if wt.families.total > 0 %}
+            <p>Es werden {{ wt.total_families }} Ehepaare oder Partnerschaften beschrieben.</p>
+            {% if wt.families.with_children > 0 %}
+                <p>{{ wt.families.with_children }} dieser Familien haben Kinder; der Durchschnitt beträgt {{ wt.average_children }} erfasste Kinder pro Familie.</p>
+            {% endif %}
+        {% else %}
+            <p>Für diesen Stammbaum sind noch keine Familien erfasst.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="compact__section">
+    <a class="compact__section__title" href="#section-names">Namen und Orte</a>
+    <div class="compact__section__content moving" id="section-names">
+        <p>Bei Personen wird grundsätzlich der Geburtsname angegeben. Ergänzend können Alternativ-, Adoptiv- oder nach einer Scheidung geführte Namen erscheinen.</p>
+        <p>Orte folgen einer einheitlichen Hierarchie. Die oberste Ebene bezeichnet das heutige Land; Ortsnamen werden grundsätzlich in der heute üblichen Landessprache dargestellt.</p>
+    </div>
+</div>
+
+<div class="compact__section">
+    <a class="compact__section__title" href="#section-dates">Zeitangaben</a>
+    <div class="compact__section__content moving" id="section-dates">
+        <p>Datumsangaben verwenden das am Ort und zum Zeitpunkt eines Ereignisses gültige Kalendersystem. Vor der jeweiligen Einführung des gregorianischen Kalenders können daher julianische Daten erscheinen.</p>
+        <p>Ein Jahr begann regional nicht immer am 1. Januar. Soweit bekannt, sind solche Besonderheiten in den Angaben berücksichtigt.</p>
+    </div>
+</div>
+
+<div class="compact__section">
+    <a class="compact__section__title" href="#section-quality">Qualität der Angaben</a>
+    <div class="compact__section__content moving" id="section-quality">
+        <p>Die Angaben beruhen auf Familienaufzeichnungen, Internetrecherchen sowie behördlichen und kirchlichen Unterlagen. Trotz sorgfältiger Prüfung können Fehler enthalten sein.</p>
+        {% if wt.sources.total == 1 %}
+            <p>Der Stammbaum enthält eine Quelle. Die Qualität einzelner Quellen kann unterschiedlich sein.</p>
+        {% elsif wt.sources.total > 1 %}
+            <p>Der Stammbaum enthält {{ wt.sources.total }} Quellen. Die Qualität einzelner Quellen kann unterschiedlich sein.</p>
+        {% else %}
+            <p>Derzeit sind noch keine Quellen als eigenständige Datensätze erfasst.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="compact__section">
+    <a class="compact__section__title" href="#section-privacy">Datenschutz und Urheberrecht</a>
+    <div class="compact__section__content moving" id="section-privacy">
+        <p>Angaben zu lebenden Personen sind vertraulich zu behandeln. Bitte geben Sie diesen Bericht nicht ohne sorgfältige Prüfung an Dritte weiter.</p>
+        <p>Hinweise zu möglicherweise unzutreffenden oder zu schützenden Angaben sind willkommen.</p>
+    </div>
+</div>
+
+<div class="compact__section to-top"><a class="compact__section__title" href="#section-0">Zum Anfang und alle Abschnitte schließen</a>
+    <div class="compact__section__content" id="section-bottom">&nbsp;</div>
+</div>
