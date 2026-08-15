@@ -1,0 +1,13 @@
+{
+    "name": "photon-flip/webtrees-html-block-advanced",
+    "description": "Advanced HTML blocks for webtrees",
+    "type": "webtrees-module",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": "^8.3",
+        "liquid/liquid": "1.4.45"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

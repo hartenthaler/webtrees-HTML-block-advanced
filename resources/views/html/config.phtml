@@ -11,9 +11,11 @@ use Fisharebest\Webtrees\Tree;
  * @var string               $html
  * @var string               $editor_script_url
  * @var array<int,string>    $languages
+ * @var string|null          $liquid_template_error
  * @var bool                 $show_timestamp
  * @var array<string,string> $templates
  * @var string               $title
+ * @var string               $use_liquid
  */
 ?>
 
@@ -72,13 +74,28 @@ use Fisharebest\Webtrees\Tree;
     </div>
 </div>
 
+<fieldset class="row mt-2">
+    <legend class="col-form-label col-sm-2">
+        <?= I18N::translate('Liquid template language') ?>
+    </legend>
+    <div class="col-sm-9">
+        <?= view('components/radios-inline', ['name' => 'use_liquid', 'options' => [I18N::translate('no'), I18N::translate('yes')], 'selected' => (int) $use_liquid]) ?>
+        <div class="form-text">
+            <?= I18N::translate('Enable Liquid for this block. Liquid values are escaped automatically. The current safe preview supports wt.language, wt.total_individuals, wt.total_families, and if/unless conditions. Liquid blocks use a plain source editor to preserve their syntax.') ?>
+        </div>
+        <?php if ($liquid_template_error !== null) : ?>
+            <div class="alert alert-danger mt-2 mb-0" role="alert"><?= e($liquid_template_error) ?></div>
+        <?php endif ?>
+    </div>
+</fieldset>
+
 <div class="row">
     <label class="col-md-2 col-form-label" for="html">
         <?= I18N::translate('Content') ?>
     </label>
 
     <div class="col-sm-9">
-        <textarea name="html" id="html" class="html-edit form-control" rows="10"><?= e($html) ?></textarea>
+        <textarea name="html" id="html" class="<?= $use_liquid === '1' ? 'form-control' : 'html-edit form-control' ?>" rows="10"><?= e($html) ?></textarea>
     </div>
 </div>
 
@@ -107,8 +124,34 @@ use Fisharebest\Webtrees\Tree;
 <?php View::push('javascript') ?>
 <script src="<?= e($editor_script_url) ?>"></script>
 <script>
+    function switchToLiquidSourceEditor(form) {
+        const textarea = form.querySelector('textarea[name="html"]');
+        const ckeditor = window.CKEDITOR?.instances?.[textarea.id];
+
+        if (ckeditor) {
+            textarea.value = ckeditor.getData();
+            ckeditor.destroy();
+            textarea.classList.remove('html-edit');
+        }
+    }
+
     document.getElementById('template').addEventListener('change', function () {
+        if (/\{[{%]-?/.test(this.value)) {
+            this.form.querySelector('input[name="use_liquid"][value="1"]').checked = true;
+            switchToLiquidSourceEditor(this.form);
+        }
+
         window.HtmlAdvancedEditor.setContent(this.form, this.value);
+    });
+
+    document.querySelectorAll('input[name="use_liquid"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            if (this.value !== '1' || !this.checked) {
+                return;
+            }
+
+            switchToLiquidSourceEditor(this.form);
+        });
     });
 </script>
 <?php View::endpush() ?>

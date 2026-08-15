@@ -38,6 +38,14 @@ msgstr ""
 msgid "Compact Vanilla"
 msgstr ""
 
+#: HtmlAdvancedModule.php
+msgid "Family history introduction (Liquid example)"
+msgstr ""
+
+#: HtmlAdvancedModule.php
+msgid "Living people with birth dates (Liquid example)"
+msgstr ""
+
 #: resources\views\html\config.phtml:31
 msgid "Getting Started - User Manual"
 msgstr ""
@@ -110,4 +118,32 @@ msgstr ""
 
 #: resources\views\html\config.phtml:97
 msgid "Show this block for which languages"
+msgstr ""
+
+#: HtmlAdvancedModule.php
+msgid "Liquid is enabled for this block, but the template cannot be rendered: %s"
+msgstr ""
+
+#: HtmlAdvancedModule.php
+msgid "The Liquid template is too large."
+msgstr ""
+
+#: HtmlAdvancedModule.php
+msgid "Liquid filters are not available yet."
+msgstr ""
+
+#: HtmlAdvancedModule.php
+msgid "This Liquid value is not available."
+msgstr ""
+
+#: HtmlAdvancedModule.php
+msgid "The Liquid tag “%s” is not available."
+msgstr ""
+
+#: resources\views\html\config.phtml
+msgid "Liquid template language"
+msgstr ""
+
+#: resources\views\html\config.phtml
+msgid "Enable Liquid for this block. Liquid values are escaped automatically. The current safe preview supports wt.language, wt.total_individuals, wt.total_families, and if/unless conditions. Liquid blocks use a plain source editor to preserve their syntax."
 msgstr ""
